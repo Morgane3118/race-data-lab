@@ -80,7 +80,8 @@ Le biathlon reste la passion d'origine du projet. La Formule 1 passe en premier 
 
 - Championnat du monde, saisons 2023 à 2026, puis la saison 2027 au fil de l'eau.
 - Courses et sprints ; qualifications comme point de départ.
-- Résultats, tours, relais de pneus, arrêts aux stands, neutralisations, classements, météo si utile.
+- Résultats, tours, relais de pneus, arrêts aux stands, neutralisations, classements.
+- **Météo** observée pendant les sessions (OpenF1) et prévisions archivées (Open-Meteo), facteur clé de l'usure et du choix des pneus, des temps au tour et des neutralisations (ADR-008).
 - Modules Race Analyzer et Form & Predictions, avec un contexte saison minimal.
 
 ### Hors périmètre de la V1
@@ -116,6 +117,8 @@ Spécifié dans les documents « biathlon » ; développé si l'IBU accorde son 
 | R6 | Copilote IA qui invente des chiffres | Moyenne | Fort | Calculs uniquement en SQL sur des métriques cataloguées ; jeu d'évaluation |
 | R7 | Coûts Snowflake | Moyenne | Faible | Entrepôt XS, suspension automatique, plafond mensuel |
 | R8 | Rupture de comparabilité en 2026 (nouvelle réglementation) | Certaine | Faible | Règle RG-F10, signalement dans les restitutions |
+| R9 | Fuite d'information dans les prédictions (météo de course utilisée pour prédire) | Moyenne | Fort | Règle RG-F11 ; variables datées ; revue du jeu d'entraînement |
+| R10 | Peu de courses sous la pluie : statistiques « piste mouillée » fragiles | Forte | Moyen | Seuils d'affichage et indice de confiance |
 
 ## 8. Livrables
 
@@ -134,4 +137,4 @@ Spécifié dans les documents « biathlon » ; développé si l'IBU accorde son 
 
 - [ ] Valider le périmètre V1 du domaine F1.
 - [ ] Valider les indicateurs de réussite.
-- [ ] Accepter les ADR-001 à ADR-007.
+- [ ] Accepter les ADR-001 à ADR-008.

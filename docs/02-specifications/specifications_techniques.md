@@ -41,7 +41,8 @@
 | Transformations | dbt Core | ADR-003 |
 | Orchestration | GitHub Actions | ADR-004 |
 | Restitution | Power BI | ADR-005 |
-| Modèle prédictif | Python (scikit-learn), résultats écrits dans Snowflake | ADR-008 (à rédiger) |
+| Météo | OpenF1 (observée, F1) + Open-Meteo (prévisions archivées et estimations, tous domaines) | ADR-008 |
+| Modèle prédictif | Python (scikit-learn), résultats écrits dans Snowflake | ADR-009 (à rédiger) |
 | IA (V2) | API LLM + appel de fonctions | ADR à rédiger |
 | Versionnement | Git + GitHub | — |
 
@@ -64,10 +65,23 @@
 |---|---|
 | Accès | API REST, JSON ou CSV, sans authentification pour l'historique |
 | Couverture | 2023 à aujourd'hui ; temps réel payant (hors périmètre) |
-| Contenu utilisé | Meetings, sessions, pilotes, tours (secteurs, tour de sortie des stands), relais de pneus, passages aux stands, positions, intervalles, direction de course (drapeaux, voiture de sécurité), météo |
+| Contenu utilisé | Meetings, sessions, pilotes, tours (secteurs, tour de sortie des stands), relais de pneus, passages aux stands, positions, intervalles, direction de course (drapeaux, voiture de sécurité), **météo** (environ une mesure par minute : températures de l'air et de la piste, humidité, pression, vent, indicateur de pluie) |
 | Contenu exclu (V1) | Télémétrie voiture, localisation, radios |
 | Licence | Projet non officiel, non affilié à la F1 ; conditions à relire au POC |
 | Stratégie | Extraction par session, après chaque Grand Prix |
+
+### Open-Meteo (source commune aux domaines)
+
+| Élément | Détail |
+|---|---|
+| Accès | API REST sans clé ; requête par coordonnées (latitude, longitude) et période |
+| Contenu utilisé | **Prévisions archivées** (API « Previous Model Runs » / « Historical Forecast ») : prévision émise N jours avant la course ; **historique horaire** pour estimer les conditions là où la source sportive n'en fournit pas |
+| Couverture | Prévisions archivées depuis 2021–2022 selon les modèles ; historique depuis 1940 |
+| Licence | CC BY 4.0, attribution obligatoire ; gratuit pour un usage non commercial (environ 10 000 appels par jour) |
+| Limites | Maille de quelques kilomètres : ne distingue pas un pas de tir ou un secteur de circuit |
+| Usage | F1 : variable de prévision pour le modèle prédictif (RG-F11). Biathlon : estimation des conditions en l'absence de relevé officiel (RG-C04) |
+
+Les coordonnées des circuits et des sites sont portées par `dim_circuit` (et `dim_etape` pour le biathlon).
 
 ### Rapprochement des sources
 
@@ -110,8 +124,8 @@ Le rapprochement est un modèle dbt testé ; son taux de réussite est affiché 
 | `dim_pilote` | Un pilote | id_pilote (Jolpica), nom, prénom, code (3 lettres), nationalité, date_naissance |
 | `dim_ecurie` | Une écurie × période de validité (SCD 2) | id_ecurie, nom, nationalité, valide_du, valide_au |
 | `dim_grand_prix` | Un Grand Prix | saison, manche, nom, circuit, pays, date, est_week_end_sprint |
-| `dim_session` | Une session | type (course, sprint, qualifications, qualifications sprint), date, nb_tours_prevus |
-| `dim_circuit` | Un circuit | nom, pays, longueur_km |
+| `dim_session` | Une session | type (course, sprint, qualifications, qualifications sprint), date, nb_tours_prevus, conditions (sèche, mixte, mouillée — RG-F12), temp_piste_moyenne_c, temp_air_moyenne_c |
+| `dim_circuit` | Un circuit | nom, pays, longueur_km, latitude, longitude |
 | `dim_pneu` | Un composé | libellé (tendre, medium, dur, intermédiaire, pluie) |
 | `dim_date` | Un jour | date, saison |
 
@@ -120,10 +134,12 @@ Le rapprochement est un modèle dbt testé ; son taux de réussite est affiché 
 | Table | Granularité | Mesures principales |
 |---|---|---|
 | `fait_resultat` | Pilote × session | id_ecurie, position_depart, position_arrivee, statut, est_classe, points, temps_total_s, ecart_vainqueur_s, nb_tours, positions_gagnees |
-| `fait_tour` | Pilote × session × tour | temps_tour_s, secteur_1_s à secteur_3_s, position, est_entree_stand, est_sortie_stand, est_sous_neutralisation, est_representatif, composé, age_pneu |
+| `fait_tour` | Pilote × session × tour | temps_tour_s, secteur_1_s à secteur_3_s, position, est_entree_stand, est_sortie_stand, est_sous_neutralisation, est_representatif, composé, age_pneu, temp_piste_c, est_pluie (météo à l'heure du tour) |
 | `fait_relais` | Pilote × session × relais | composé, tour_debut, tour_fin, nb_tours, age_pneu_initial, rythme_median_s, degradation_s_par_tour |
 | `fait_arret` | Pilote × session × arrêt | tour, duree_voie_stands_s |
 | `fait_neutralisation` | Session × événement | type (voiture de sécurité, VSC, drapeau rouge), tour_debut, tour_fin |
+| `fait_meteo` | Session × mesure (≈ 1 par minute) | horodatage, temp_air_c, temp_piste_c, humidite_pct, pression_hpa, vent_vitesse_ms, vent_direction_deg, est_pluie |
+| `fait_prevision_meteo` | Grand Prix × horizon de prévision | date_emission, horizon_j, proba_pluie_pct, precipitations_mm, temp_air_c, vent_vitesse_ms (Open-Meteo) |
 | `fait_prediction` | Pilote × session × version du modèle | proba_podium, proba_points, date_calcul, version_modele |
 
 Les granularités ne sont jamais mélangées. Le drapeau `est_representatif` matérialise la règle RG-F03 une seule fois, dans dbt.
@@ -157,7 +173,8 @@ Les résultats des tests sont historisés dans `MART_COMMUN.qualite_resultats_te
 
 ## 9. Modèle prédictif (F2)
 
-- Jeu d'entraînement construit dans dbt : une ligne par pilote et par course, variables connues **avant** la course uniquement (position de départ, forme récente, rythme de l'écurie, historique du circuit), pour éviter toute fuite d'information.
+- Jeu d'entraînement construit dans dbt : une ligne par pilote et par course, variables connues **avant** la course uniquement (position de départ, forme récente, rythme de l'écurie, historique du circuit, météo des qualifications, **prévision météo émise avant la course**), pour éviter toute fuite d'information (RG-F11).
+- Chaque variable porte sa date de disponibilité ; un test dbt vérifie qu'aucune n'est postérieure au départ de la course.
 - Modèle de référence : prédiction naïve fondée sur la position de départ. Le modèle n'est publié que s'il fait mieux.
 - Entraînement en Python, validation par saison (entraîner sur les saisons passées, tester sur la suivante).
 - Résultats écrits dans `fait_prediction` avec la version du modèle ; calibration et score de Brier suivis dans Power BI.

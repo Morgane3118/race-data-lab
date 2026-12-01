@@ -67,6 +67,33 @@ Granularité : un pilote × une session × un tour.
 | type | texte | Voiture de sécurité, VSC, drapeau rouge |
 | tour_debut, tour_fin | entier | |
 
+## fait_meteo
+
+Granularité : une session × une mesure (environ une par minute). Source : OpenF1.
+
+| Colonne | Type | Description |
+|---|---|---|
+| horodatage | horodatage | Heure de la mesure (UTC) |
+| temp_air_c | décimal | Température de l'air |
+| temp_piste_c | décimal | Température de la piste |
+| humidite_pct | décimal | Humidité relative |
+| pression_hpa | décimal | Pression atmosphérique |
+| vent_vitesse_ms | décimal | Vitesse du vent |
+| vent_direction_deg | entier | Direction du vent (0–359°) |
+| est_pluie | booléen | Indicateur de pluie, sans intensité (RG-F13) |
+
+## fait_prevision_meteo
+
+Granularité : un Grand Prix × un horizon de prévision. Source : Open-Meteo (CC BY 4.0).
+
+| Colonne | Type | Description |
+|---|---|---|
+| date_emission | horodatage | Date à laquelle la prévision a été émise |
+| horizon_j | entier | Nombre de jours entre l'émission et la course |
+| proba_pluie_pct | décimal | Probabilité de précipitations prévue à l'heure de la course |
+| precipitations_mm | décimal | Cumul prévu |
+| temp_air_c, vent_vitesse_ms | décimal | Prévisions à l'heure de la course |
+
 ## core_correspondance_pilote
 
 | Colonne | Type | Description |

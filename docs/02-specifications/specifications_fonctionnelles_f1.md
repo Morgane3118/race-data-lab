@@ -36,6 +36,7 @@ Position de départ (qualifications)
   ± rythme en course sur les tours représentatifs
   ± stratégie (nombre d'arrêts, temps perdu aux stands, timing des arrêts)
   ± neutralisations (voiture de sécurité, VSC, drapeau rouge) et opportunités saisies
+  ± conditions météo (pluie, température de piste) et choix de pneus associés
   ± pénalités et incidents
 = Position à l'arrivée
 ```
@@ -74,6 +75,17 @@ En tant que passionnée, je veux identifier les arrêts qui ont permis de gagner
 **US-F109 — Comparaison de deux pilotes sur une course** · Should
 En tant que passionnée, je veux superposer les temps au tour et la stratégie de deux pilotes afin de comprendre leur duel.
 
+**US-F110 — Météo pendant la course** · Must
+En tant que passionnée, je veux voir l'évolution de la météo (pluie, température de piste et d'air, vent) sur la frise des tours, avec les changements de pneus, afin de comprendre les courses qui basculent.
+- Chaque session est qualifiée : sèche, mixte ou mouillée (RG-F12).
+- Les moments où la pluie arrive ou s'arrête sont mis en regard des arrêts et du passage aux pneus intermédiaires ou pluie.
+
+**US-F111 — Effet de la température sur l'usure des pneus** · Should
+En tant que passionnée, je veux relier la dégradation des pneus à la température de piste afin de comprendre pourquoi une stratégie fonctionne un jour et pas un autre.
+
+**US-F112 — Météo et neutralisations** · Could
+En tant que passionnée, je veux comparer la fréquence des voitures de sécurité et des drapeaux rouges selon les conditions (sèche, mixte, mouillée).
+
 ---
 
 ## 3. F2 — Form & Predictions
@@ -92,6 +104,14 @@ En tant que pronostiqueuse, je veux, après les qualifications, la probabilité 
 **US-F204 — Fiabilité des prédictions** · Must
 En tant que Data Owner, je veux comparer les prédictions aux résultats réels (calibration, score de Brier) afin de mesurer la qualité du modèle.
 - Une page dédiée montre la calibration sur chaque saison.
+
+**US-F206 — Performance selon les conditions** · Should
+En tant que pronostiqueuse, je veux connaître le rythme relatif de chaque pilote et écurie sur piste mouillée, et par forte ou faible température de piste, afin d'identifier les spécialistes de certaines conditions.
+- Le seuil d'affichage tient compte du faible nombre de courses mouillées (RG-C03) ; l'indice de confiance est affiché.
+
+**US-F207 — Prévision météo dans les prédictions** · Should
+En tant que pronostiqueuse, je veux que la probabilité de podium tienne compte de la météo **prévue** pour la course, afin d'anticiper les courses sous la pluie.
+- Seules des prévisions émises avant la course sont utilisées (RG-F11).
 
 **US-F205 — Fiabilité mécanique** · Could
 En tant que passionnée, je veux le taux d'abandon par écurie et par cause.
@@ -134,6 +154,9 @@ Chaque indicateur affiche son niveau de confiance selon sa couverture.
 | RG-F08 | Les pilotes sont identifiés par l'identifiant stable de Jolpica. Le numéro de voiture, utilisé par OpenF1, peut changer d'une saison à l'autre : une table de correspondance par session est obligatoire. |
 | RG-F09 | Les écuries changent de nom (ex. AlphaTauri, puis RB, puis Racing Bulls) : l'identité de l'écurie est historisée. |
 | RG-F10 | La saison 2026 inaugure une nouvelle réglementation technique : les comparaisons de rythme entre 2025 et 2026 sont signalées comme non comparables. |
+| RG-F11 | **Pas de fuite d'information dans les prédictions** : la météo observée pendant la course sert uniquement à l'explication. Le modèle prédictif n'utilise que des informations disponibles avant le départ (météo des qualifications, prévisions émises avant la course). |
+| RG-F12 | Une session est **mouillée** si l'indicateur de pluie est actif ou si des pneus intermédiaires ou pluie sont utilisés sur plus de 25 % des tours ; **mixte** si ces conditions concernent entre 5 % et 25 % des tours ; **sèche** sinon. *Seuils à valider au POC.* |
+| RG-F13 | La météo OpenF1 provient d'une seule station par circuit : elle ne décrit pas les différences entre secteurs. L'indicateur de pluie ne mesure pas l'intensité. |
 
 ### Règles de qualité et de calcul
 
@@ -152,8 +175,9 @@ Les règles transverses s'appliquent : l'absence n'est pas zéro (RG-Q01), une m
 
 | Objectif | User stories |
 |---|---|
-| OM1 — Expliquer un résultat | US-F102 à US-F109 |
+| OM1 — Expliquer un résultat | US-F102 à US-F112 |
 | OM2 — Dynamique des pilotes et écuries | US-F201, US-F202 |
 | OM3 — Comparer équitablement | US-F104, RG-F03, RG-F04 |
-| OM4 — Prédire et mesurer la fiabilité | US-F203, US-F204 |
+| OM4 — Prédire et mesurer la fiabilité | US-F203, US-F204, US-F207, RG-F11 |
+| OM2 / OM3 — Conditions | US-F206 |
 | OG2 — Qualité visible | US-001, US-002 |

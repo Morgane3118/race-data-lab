@@ -43,6 +43,13 @@ Référentiel du domaine F1 de Race Data Lab (saisons 2023 à 2026). Les points 
 - Comparer en relatif (écart en % au meilleur rythme de la course), jamais en temps bruts entre circuits.
 - La baisse du carburant fait mécaniquement baisser les temps au fil de la course : la dégradation apparente des pneus la sous-estime.
 
+## Météo
+
+- La température de piste accélère l'usure des pneus ; la pluie impose les pneus intermédiaires ou pluie et augmente la probabilité de voitures de sécurité et de drapeaux rouges.
+- Conditions d'une session : sèche, mixte ou mouillée (RG-F12).
+- **Expliquer** = météo observée (OpenF1). **Prédire** = uniquement des informations connues avant le départ : météo des qualifications, prévisions archivées Open-Meteo (RG-F11). Toujours vérifier qu'aucune variable de prédiction ne vient du futur.
+- Une seule station par circuit ; l'indicateur de pluie ne mesure pas l'intensité.
+
 ## Référentiels et changements
 
 - **Pilotes** : clé = identifiant Jolpica. Le numéro de voiture (clé d'OpenF1) peut changer, notamment avec le numéro 1 du champion.

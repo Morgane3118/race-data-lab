@@ -15,14 +15,14 @@ Rythme : une journée par semaine (J1, J2…). Environ 25 journées sur six mois
 | Statut | Journée | Livrable |
 |---|---|---|
 | ✅ | J0 | Structure du dépôt, cadrage, spécifications, gouvernance, ADR-001 à ADR-007 ; demande d'autorisation envoyée à l'IBU |
-| ⬜ | J1 | Validation du cadrage, création du dépôt GitHub `race-data-lab`, environnement Python |
+| 🟦 | J1 | ✅ Dépôt GitHub et environnement Python · ✅ Intégration de la météo (ADR-008) · ⬜ Validation du cadrage et des ADR |
 
 ## Jalon 1 — POC données F1 · décembre 2026 – janvier 2027
 
 | Statut | Journée | Livrable |
 |---|---|---|
 | ⬜ | J2 | Jolpica : exploration de l'API et des exports CSV, chargement local DuckDB |
-| ⬜ | J3 | OpenF1 : tours, relais, arrêts, direction de course sur quelques Grands Prix |
+| ⬜ | J3 | OpenF1 : tours, relais, arrêts, direction de course, météo sur quelques Grands Prix ; test des prévisions archivées Open-Meteo |
 | ⬜ | J4 | Rapprochement des deux sources, rapport de couverture, contrat de données |
 
 **Critère de sortie** : on sait quels indicateurs sont calculables sur 2023–2026 et avec quel taux de rapprochement.

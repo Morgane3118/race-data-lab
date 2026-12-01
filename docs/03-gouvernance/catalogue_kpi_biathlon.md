@@ -42,6 +42,11 @@ Chaque indicateur publié dans Power BI ou utilisé par le copilote IA doit figu
 - **Source** : `fait_tir.temps_tir_s`.
 - **Statut** : Proposé — dépend de la disponibilité vérifiée au POC.
 
+### KPI-005 — Réussite au tir selon le vent (%)
+- **Définition métier** : KPI-001 calculé par classe de vent au pas de tir (faible, moyen, fort).
+- **Source** : relevés officiels IBU si autorisés ; sinon estimation Open-Meteo à confiance faible (RG-C04).
+- **Statut** : Proposé.
+
 ## Ski
 
 ### KPI-010 — Écart ski relatif (%)

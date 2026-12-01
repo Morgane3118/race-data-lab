@@ -35,6 +35,12 @@ C = couché, D = debout. Distances à vérifier pour chaque saison : l'IBU les a
 5. **Comparer des temps de ski entre courses** n'a de sens qu'en relatif (écart au meilleur temps de la course), à cause des parcours, de la neige et du vent.
 6. **Tir** : 5 cibles par passage ; couché = cible de 45 mm, debout = 115 mm de diamètre (le tir debout est plus difficile à cause de la position, non de la cible).
 
+## Conditions météo
+
+- Le **vent au pas de tir** est le premier facteur externe de la réussite au tir.
+- La température de l'air et de la neige, et les chutes de neige, influencent la glisse et donc les temps de ski : raison de plus pour comparer les temps de ski en relatif.
+- Source prioritaire : relevés officiels IBU (sous réserve d'autorisation). À défaut, estimation Open-Meteo à confiance faible : elle ne distingue pas le pas de tir du reste du site (RG-C04).
+
 ## Statuts de résultat
 
 | Statut | Signification | Traitement |

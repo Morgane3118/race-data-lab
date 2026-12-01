@@ -29,10 +29,20 @@
 
 **Conclusion** : les deux sources couvrent intégralement les besoins des modules Race Analyzer et Form & Predictions pour 2023–2026. Le point de vigilance est leur **rapprochement** (clés différentes pour les sessions et les pilotes), traité comme un sujet de gouvernance à part entière (RG-F08, RG-FQ04).
 
-## 3. À vérifier pendant le POC
+## 3. Météo (commune aux domaines)
+
+| Source | Contenu | Licence | Verdict |
+|---|---|---|---|
+| OpenF1 — météo | Mesures sur le circuit pendant chaque session F1 (≈ 1 par minute) depuis 2023 | Voir OpenF1 | **Météo observée F1** |
+| Open-Meteo | Prévisions archivées (émises avant la course) depuis 2021–2022 ; historique horaire depuis 1940 ; par coordonnées | CC BY 4.0, attribution ; gratuit non commercial | **Prévisions pour les prédictions F1 ; estimation des conditions en biathlon** |
+| Relevés IBU | Vent au pas de tir, températures, neige | Conditions IBU | Biathlon, sous réserve d'autorisation |
+
+## 4. À vérifier pendant le POC
 
 - [ ] Valeurs exactes des limites de requêtes de Jolpica et d'OpenF1.
 - [ ] Conditions d'utilisation d'OpenF1.
 - [ ] Contenu et fréquence des exports CSV de Jolpica.
 - [ ] Complétude des tours, relais et arrêts sur les 4 saisons.
 - [ ] Taux de rapprochement des sessions et des pilotes entre les deux sources.
+- [ ] Complétude de la météo OpenF1 et cohérence de l'indicateur de pluie avec l'usage de pneus intermédiaires ou pluie.
+- [ ] Profondeur des prévisions archivées Open-Meteo pour 2023–2026 et horizon disponible (J-1, J-3).

@@ -71,10 +71,32 @@ Chaque indicateur publié dans Power BI ou utilisé par le copilote IA doit figu
 - **Définition métier** : part des courses terminées par un abandon, par pilote ou par écurie, avec la cause si disponible.
 - **Statut** : Défini.
 
+## Météo et conditions
+
+### KPI-F15 — Conditions de la session
+- **Définition métier** : sèche, mixte ou mouillée selon RG-F12.
+- **Source** : `fait_meteo`, `fait_relais`.
+- **Statut** : Défini.
+
+### KPI-F16 — Rythme relatif sur piste mouillée (%)
+- **Définition métier** : KPI-F03 restreint aux sessions mouillées ou aux tours sous la pluie ; comparé au rythme relatif sur le sec du même pilote.
+- **Seuil d'affichage** : au moins 3 sessions mouillées (RG-C03) ; indice de confiance affiché.
+- **Statut** : Proposé.
+
+### KPI-F17 — Sensibilité à la température de piste
+- **Définition métier** : variation de la dégradation des pneus (KPI-F05) ou du rythme relatif selon la température de piste, par pilote, écurie ou composé.
+- **Point d'attention** : relation observée, pas causale : d'autres facteurs varient avec la température (circuit, saison).
+- **Statut** : Proposé.
+
+### KPI-F18 — Fréquence des neutralisations selon les conditions
+- **Définition métier** : nombre moyen de voitures de sécurité, VSC et drapeaux rouges par course, selon que la session est sèche, mixte ou mouillée.
+- **Statut** : Proposé.
+
 ## Prédictions
 
 ### KPI-F20 — Probabilité de podium / de points
 - **Définition métier** : probabilité estimée, après les qualifications, qu'un pilote termine sur le podium (ou dans les points).
+- **Règle liée** : RG-F11 — uniquement des variables disponibles avant le départ, dont la prévision météo.
 - **Source** : `fait_prediction` ; modèle versionné (voir spécifications techniques, §9).
 - **Statut** : Proposé.
 

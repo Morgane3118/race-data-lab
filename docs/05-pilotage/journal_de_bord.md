@@ -4,6 +4,28 @@ Une entrée par journée de travail, la plus récente en haut. Rédigée en fin 
 
 ---
 
+## J1 — 01/12/2026 — Environnement et météo
+
+**Réalisé**
+- Dépôt GitHub `race-data-lab` créé et publié ; identité Git et jeton d'accès configurés.
+- Environnement Python (`.venv`, `requirements.txt`).
+- Intégration de la météo dans les deux domaines : spécifications, modèle de données, KPI, règles métier.
+
+**Décisions**
+- ADR-008 : OpenF1 pour la météo observée en F1, Open-Meteo pour les prévisions archivées et l'estimation des conditions en biathlon.
+
+**Appris**
+- Fuite d'information : un modèle prédictif ne doit utiliser que des données disponibles avant l'événement prédit. Météo observée pour expliquer, météo prévue pour prédire.
+- Un compte Git déjà enregistré sur le poste peut être utilisé à la place du bon : préciser l'utilisateur dans l'adresse du dépôt.
+
+**Questions ouvertes**
+- Seuils de classification sèche / mixte / mouillée à valider sur les données.
+
+**Prochaine journée**
+- Terminer la relecture du cadrage et accepter les ADR ; démarrer l'exploration Jolpica.
+
+---
+
 ## J0 — 30/11/2026 — Cadrage et réorientation
 
 **Réalisé**

@@ -82,6 +82,13 @@ En tant que passionné, je veux voir l'écart d'un athlète au vainqueur décomp
 **US-302 — Classements partiels** · Should
 En tant que passionné, je veux voir le classement ski, le classement au pas de tir et le temps de tir de chaque concurrent.
 
+**US-305 — Conditions de course** · Should
+En tant que passionné, je veux voir les conditions de la course (vent au pas de tir, température, chutes de neige) afin de comprendre une réussite au tir inhabituelle ou des écarts de ski importants.
+- Le vent au pas de tir est le facteur clé du tir ; la température et la neige influencent la glisse et donc les temps de ski.
+
+**US-206 — Profil selon les conditions** · Could
+En tant que pronostiqueur, je veux la réussite au tir d'un athlète par vent faible ou fort, et son rang ski par neige froide ou humide, afin d'identifier les spécialistes de certaines conditions.
+
 **US-303 — Impact des fautes** · Must
 En tant que passionné, je veux estimer le classement qu'aurait obtenu un athlète sans ses fautes, afin de mesurer leur coût.
 - L'estimation est présentée comme une simulation et non comme un résultat.
@@ -138,6 +145,7 @@ Ces règles sont détaillées et maintenues dans la compétence Claude `regles-m
 | RG-C01 | Une comparaison entre deux athlètes porte uniquement sur leurs courses communes. |
 | RG-C02 | Les temps de ski sont comparés en relatif (écart au meilleur temps de la course, en %), jamais en temps bruts entre deux courses. |
 | RG-C03 | Une moyenne n'est affichée qu'à partir de 3 observations ; en dessous, la valeur est masquée avec un message. |
+| RG-C04 | Les conditions de course proviennent en priorité des relevés officiels IBU (sous réserve d'autorisation). À défaut, une estimation Open-Meteo (maille de quelques kilomètres, pas de tir non distingué) est utilisée et affichée avec un indice de confiance faible. |
 
 ### Règles de qualité
 

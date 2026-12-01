@@ -11,6 +11,7 @@ Une ADR (Architecture Decision Record) trace une décision structurante : son co
 | [ADR-005](ADR-005_restitution_power_bi.md) | Power BI comme restitution principale de la V1 | Proposée | 30/11/2026 |
 | [ADR-006](ADR-006_strategie_source_donnees.md) | Stratégie d'accès aux données IBU | Proposée | 30/11/2026 |
 | [ADR-007](ADR-007_plateforme_multi_domaines_f1.md) | Plateforme multi-domaines, Formule 1 en premier domaine | Proposée | 30/11/2026 |
+| [ADR-008](ADR-008_sources_meteo.md) | Sources de données météo | Proposée | 01/12/2026 |
 
 Statuts possibles : Proposée · Acceptée · Remplacée par ADR-XXX · Abandonnée.
 
