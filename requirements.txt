@@ -1,0 +1,6 @@
+# Race Data Lab — dépendances Python (POC données F1)
+requests>=2.32      # appels aux API Jolpica et OpenF1
+duckdb>=1.1         # exploration SQL locale (ADR-002)
+pandas>=2.2         # manipulation de tableaux
+python-dotenv>=1.0  # lecture des variables d'environnement (.env)
+pytest>=8.3         # tests
